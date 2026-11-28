@@ -60,9 +60,19 @@ export const team: TeamMember[] = [
     slug: "prakash-sharma",
     name: "Prakash Sharma",
     role: "Digital Marketing Head",
-    // TODO: photo not found on the live site under the expected filename - send it over.
+    // TODO: photo still to come - shown as an initials card until then.
     bio: "Heads digital marketing across client accounts, from planning paid ads and social to checking that each campaign brings in enquiries.",
+    linkedin: "https://www.linkedin.com/in/prakash-sharma-9621a2229/",
     expertise: ["Digital marketing strategy", "Paid ads", "Social media"],
+  },
+  {
+    slug: "darshan-duddu-jain",
+    name: "Darshan Duddu Jain",
+    role: "Head of Influencer Marketing",
+    // TODO: photo still to come - shown as an initials card until then.
+    bio: "Heads influencer marketing: finding creators who suit a brand, briefing them and checking that each collaboration supports the campaign it belongs to.",
+    linkedin: "https://www.linkedin.com/in/darshan-duddu-jain/",
+    expertise: ["Influencer marketing", "Creator partnerships", "Campaigns"],
   },
   {
     slug: "pranav-nair",
