@@ -1,17 +1,17 @@
 # Graph Report - MARKETIX WEBSITE  (2026-11-28)
 
 ## Corpus Check
-- 210 files · ~188,316 words
+- 210 files · ~188,477 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
 
 ## Summary
-- 1294 nodes · 3346 edges · 84 communities (77 shown, 7 thin omitted)
+- 1295 nodes · 3348 edges · 82 communities (76 shown, 6 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d823b1c1`
+- Built from commit: `67a08572`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,24 +36,24 @@
 - emails.ts
 - growth-audit-form.tsx
 - google.mjs
-- gbp.ts
+- hasAdminAccess
 - Positioning guardrail (Marketix vs Vistrow)
 - Macrostructure family
 - PROJECT_CONTEXT.md
 - next
-- location-detail.tsx
+- google-ads-ppc/page.tsx
 - products-catalog.ts
 - (site)/page.tsx
-- services/page.tsx
+- location-detail.tsx
 - Accent violet #C82AEF
 - vercel.json
-- structured-data.ts
+- primitives.tsx
 - next.config.mjs
 - reveal.tsx
 - shadcn
 - postcss.config.mjs
 - legal-page.tsx
-- locations/page.tsx
+- pune-areas.ts
 - blog-index-page.tsx
 - footer.tsx
 - chat-widget.tsx
@@ -66,40 +66,38 @@
 - QueueItem
 - Buyer questions by topic (as searched)
 - sitemap.ts
-- work/[slug]/page.tsx
+- review-stats.ts
 - indexnow.mjs
 - ai.ts
-- lucide-react
+- blog-post-page.tsx
 - email-logo.ts
 - review-generator.tsx
 - chat-knowledge.ts
-- hasAdminAccess
+- structured-data.ts
 - Google review replies and the review report
-- tools/page.tsx
+- lucide-react
 - content-types.ts
 - marketixstudio.com DNS records
 - LogoLoop.tsx
-- trackLead
-- team/page.tsx
+- tools/page.tsx
+- about/page.tsx
 - devDependencies
 - Hero image prompts (Marketix Studio)
 - report-login.mjs
 - react
 - scripts
 - nav.tsx
-- search-journey.tsx
+- framer-motion
 - demand-map.tsx
 - market-visuals.tsx
 - industry-path.tsx
-- industries.ts
+- ChromaGrid.tsx
 - tailwind.config.ts
 - seo-sync.mjs
 - electric-monogram.tsx
 - Blog page, categories and daily-post automation (plan, 2026-11-02)
 - service-finder.tsx
-- tools.ts
 - buy-button.tsx
-- funnel.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `next` - 79 edges
@@ -116,14 +114,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Phase 2: Pages (redesign each in the new system)` --references--> `ServiceHero()`  [INFERRED]
   docs/REDESIGN_PLAN.md → components/v2/service-hero.tsx
+- `Non-negotiable rules` --references--> `FillHeading()`  [INFERRED]
+  docs/REDESIGN_PLAN.md → components/v2/fill-heading.tsx
+- `Phase 1: Chrome and routing` --references--> `SiteFooter()`  [INFERRED]
+  docs/REDESIGN_PLAN.md → components/v2/footer.tsx
 - `Phase 1: Chrome and routing` --references--> `serviceHref()`  [INFERRED]
   docs/REDESIGN_PLAN.md → components/v2/primitives.tsx
 - `SEO / AEO / GEO checklist (every indexable page)` --references--> `AnswerCard()`  [INFERRED]
   docs/REDESIGN_PLAN.md → components/v2/primitives.tsx
-- `SEO / AEO / GEO checklist (every indexable page)` --references--> `buildMetadata()`  [INFERRED]
-  docs/REDESIGN_PLAN.md → lib/seo.ts
-- `Never fabricate metrics/testimonials/clients rule` --semantically_similar_to--> `Honest content rule (overrides every skill)`  [INFERRED] [semantically similar]
-  CLAUDE.md → design.md
 
 ## Import Cycles
 - None detected.
@@ -133,39 +131,39 @@
 - **Anti-AI-slop design decisions (Aurora, eyebrows, column footer removed)** — docs_project_context_aurora_removed, docs_project_context_eyebrows_removed, docs_project_context_statement_footer_decision, design_light_pool, design_section_labels_off, design_ft5_statement_footer [INFERRED 0.85]
 - **Differentiation from sister brand Vistrow** — claude_not_like_vistrow_rule, design_positioning_guardrail, docs_project_context_keyword_territory_split, docs_project_context_unpublish_vistrow_blog, docs_project_context_rejected_vistrow_copy [INFERRED 0.85]
 
-## Communities (84 total, 7 thin omitted)
+## Communities (82 total, 6 thin omitted)
 
 ### Community 0 - "ElectricLogo.tsx"
 Cohesion: 0.09
-Nodes (27): blurGrid(), blurLine(), ElectricLogo(), ElectricLogoProps, Focus, hexToRgb(), Point, Pulse (+19 more)
+Nodes (29): HeroThreads(), toHex(), blurGrid(), blurLine(), ElectricLogo(), ElectricLogoProps, Focus, hexToRgb() (+21 more)
 
 ### Community 1 - "app/not-found.tsx"
-Cohesion: 0.19
-Nodes (10): metadata, CardSpotlight(), group(), SiteFooter(), SiteNav(), topics, waLink(), WhatsAppFloat() (+2 more)
+Cohesion: 0.21
+Nodes (8): metadata, CardSpotlight(), SiteNav(), topics, waLink(), WhatsAppFloat(), onSubmit(), Phase 1: Chrome and routing
 
 ### Community 2 - "admin-auth.ts"
 Cohesion: 0.18
 Nodes (18): attempts, createFirstLogin(), signIn(), startSession(), LoginForm(), dynamic, metadata, Page() (+10 more)
 
 ### Community 3 - "graph"
-Cohesion: 0.21
-Nodes (39): Page(), Page(), Page(), revalidate, Page(), Page(), Page(), Page() (+31 more)
+Cohesion: 0.27
+Nodes (34): Page(), Page(), Page(), Page(), Page(), Page(), Page(), Page() (+26 more)
 
 ### Community 4 - "draft-post.mjs"
 Cohesion: 0.07
 Nodes (29): allowedHrefs, allText(), blogPost, categories, categoriesSrc, category, clean(), client (+21 more)
 
 ### Community 5 - "review/route.ts"
-Cohesion: 0.17
-Nodes (24): applyHabits(), carModelOnly(), clean(), draftIssues(), hits, lastWords(), maxDuration, pickStyle() (+16 more)
+Cohesion: 0.16
+Nodes (23): applyHabits(), carModelOnly(), clean(), draftIssues(), hits, lastWords(), maxDuration, pickStyle() (+15 more)
 
 ### Community 6 - "locations.ts"
 Cohesion: 0.15
 Nodes (10): generateMetadata(), globalLocations, globalProcess, globalServices, indiaLocations, indiaProcess, indiaServices, locations (+2 more)
 
 ### Community 7 - "review-autoreply.ts"
-Cohesion: 0.20
-Nodes (17): POST(), runtime, POST(), runtime, reviewClients, ReviewClient, GbpReview, listReviews() (+9 more)
+Cohesion: 0.11
+Nodes (32): esc(), GET(), page(), runtime, GET(), runtime, POST(), runtime (+24 more)
 
 ### Community 8 - "components.json"
 Cohesion: 0.11
@@ -180,20 +178,20 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 11 - "review-report.ts"
-Cohesion: 0.09
-Nodes (33): Chart(), chip(), dynamic, metadata, Page(), ReplyQueue(), reviewClientList, local (+25 more)
+Cohesion: 0.14
+Nodes (19): Chart(), chip(), dynamic, metadata, Page(), ReplyQueue(), Bar, buildReport() (+11 more)
 
 ### Community 12 - "accent-switcher.tsx"
-Cohesion: 0.19
-Nodes (13): HeroThreads(), toHex(), choose(), Bounds, DragState, Side, ThemeToggle(), toggle() (+5 more)
+Cohesion: 0.21
+Nodes (12): choose(), Bounds, DragState, Side, ThemeToggle(), toggle(), ACCENT_KEY, accents (+4 more)
 
 ### Community 13 - "design.md (locked design system)"
 Cohesion: 0.13
 Nodes (17): design.md (locked design system), Atmospheric genre, CTA voice (dark pill + accent ring + arrow circle), Hallmark gate 22, Honest content rule (overrides every skill), Live-site elements not to carry over, No gradient text / accent on one word, Plus Jakarta Sans only typography (+9 more)
 
 ### Community 14 - "tools/[slug]/page.tsx"
-Cohesion: 0.18
-Nodes (8): generateMetadata(), Faq(), AdBudgetCalculator(), RoasCalculator(), slug(), SOURCE_PRESETS, UtmBuilder(), draft()
+Cohesion: 0.20
+Nodes (7): Faq(), AdBudgetCalculator(), RoasCalculator(), slug(), SOURCE_PRESETS, UtmBuilder(), draft()
 
 ### Community 15 - "CLAUDE.md (project instructions)"
 Cohesion: 0.14
@@ -208,16 +206,16 @@ Cohesion: 0.09
 Nodes (53): clean(), getSystemPrompt(), IncomingMessage, isRateLimited(), POST(), replySchema, requestLog, runtime (+45 more)
 
 ### Community 18 - "growth-audit-form.tsx"
-Cohesion: 0.14
-Nodes (16): Errors, nextSteps, services, Status, Field(), Input(), Select(), Textarea() (+8 more)
+Cohesion: 0.13
+Nodes (17): ContactForm(), Errors, isPhone(), nextSteps, services, Status, Field(), Input() (+9 more)
 
 ### Community 19 - "google.mjs"
 Cohesion: 0.21
 Nodes (16): appendRow(), call(), COLUMNS, GA4_PROPERTY, GSC_SITE, inspectUrl(), pageSearchStats(), pageViews() (+8 more)
 
-### Community 20 - "gbp.ts"
-Cohesion: 0.15
-Nodes (21): esc(), GET(), page(), runtime, GET(), runtime, GET(), runtime (+13 more)
+### Community 20 - "hasAdminAccess"
+Cohesion: 0.18
+Nodes (15): dynamic, GET(), maxDuration, runtime, GET(), runtime, POST(), hasAdminAccess() (+7 more)
 
 ### Community 21 - "Positioning guardrail (Marketix vs Vistrow)"
 Cohesion: 0.22
@@ -232,24 +230,24 @@ Cohesion: 0.31
 Nodes (9): Hallmark slop test before shipping UI, Never fabricate metrics/testimonials/clients rule, Design system locked decision, Rejected: Editorial ledger (Specimen fall-through), Google Maps Ranking Toolkit, Hallmark skill (Nutlope), Hallmark audit 2026-09-23 (9 critical, 8 major, 7 minor), Site map (59 routes, 79 static pages) (+1 more)
 
 ### Community 24 - "next"
-Cohesion: 0.12
-Nodes (16): app_globals, jakarta, metadata, RootLayout(), viewport, aiCrawlers, disallow, GoogleAnalytics() (+8 more)
+Cohesion: 0.13
+Nodes (15): app_globals, jakarta, metadata, RootLayout(), viewport, aiCrawlers, disallow, GoogleAnalytics() (+7 more)
 
-### Community 25 - "location-detail.tsx"
-Cohesion: 0.10
-Nodes (31): answer, goals, metadata, answer, audiences, hero, metadata, hero (+23 more)
+### Community 25 - "google-ads-ppc/page.tsx"
+Cohesion: 0.08
+Nodes (33): answer, goals, metadata, answer, audiences, hero, metadata, hero (+25 more)
 
 ### Community 26 - "products-catalog.ts"
 Cohesion: 0.25
 Nodes (5): runtime, DigitalProduct, productList, lib_content_types_feature, lib_content_types_step
 
 ### Community 27 - "(site)/page.tsx"
-Cohesion: 0.15
-Nodes (11): answer, averageRating, bestAt, coreServices, delay(), faqs, metadata, pillars (+3 more)
+Cohesion: 0.11
+Nodes (18): answer, averageRating, bestAt, coreServices, delay(), faqs, metadata, pillars (+10 more)
 
-### Community 28 - "services/page.tsx"
-Cohesion: 0.14
-Nodes (20): agreed, answer, faqs, metadata, principles, steps, countOf(), metadata (+12 more)
+### Community 28 - "location-detail.tsx"
+Cohesion: 0.12
+Nodes (23): agreed, answer, faqs, metadata, principles, steps, include, metadata (+15 more)
 
 ### Community 29 - "Accent violet #C82AEF"
 Cohesion: 0.33
@@ -259,33 +257,33 @@ Nodes (6): Card surface (radial gradient, 24px radius), Accent violet #C82AEF, S
 Cohesion: 0.33
 Nodes (5): buildCommand, crons, framework, installCommand, $schema
 
-### Community 31 - "structured-data.ts"
-Cohesion: 0.09
-Nodes (33): answer, faqs, metadata, values, include, metadata, faqs, metadata (+25 more)
+### Community 31 - "primitives.tsx"
+Cohesion: 0.13
+Nodes (22): faqs, metadata, routes, whatsappText, groups, metadata, answer, metadata (+14 more)
 
 ### Community 33 - "reveal.tsx"
-Cohesion: 0.19
-Nodes (6): SummaryGroup, Feature, FeatureCards(), Reveal(), RevealProps, SectionHeading()
+Cohesion: 0.15
+Nodes (9): SummaryGroup, Feature, FeatureCards(), Outcome, Step, Steps(), Reveal(), RevealProps (+1 more)
 
 ### Community 36 - "legal-page.tsx"
 Cohesion: 0.17
 Nodes (10): metadata, metadata, metadata, metadata, metadata, formatDate(), LegalPage(), slugify() (+2 more)
 
-### Community 37 - "locations/page.tsx"
-Cohesion: 0.15
-Nodes (13): answer, metadata, zones, AreaGlobe(), PuneArea, puneAreas, s, AnswerBlock (+5 more)
+### Community 37 - "pune-areas.ts"
+Cohesion: 0.24
+Nodes (6): dynamicParams, generateMetadata(), PuneArea, puneAreaBySlug, puneAreas, s
 
 ### Community 38 - "blog-index-page.tsx"
 Cohesion: 0.08
-Nodes (42): generateMetadata(), generateStaticParams(), Page(), revalidate, generateMetadata(), generateMetadata(), generateStaticParams(), Page() (+34 more)
+Nodes (42): generateMetadata(), generateStaticParams(), Page(), revalidate, generateMetadata(), generateStaticParams(), Page(), revalidate (+34 more)
 
 ### Community 39 - "footer.tsx"
-Cohesion: 0.16
-Nodes (10): columns, icons, NewsletterForm(), Status, footerNav, NavChild, NavGroup, NavItem (+2 more)
+Cohesion: 0.15
+Nodes (12): columns, group(), icons, SiteFooter(), NewsletterForm(), Status, footerNav, NavChild (+4 more)
 
 ### Community 40 - "chat-widget.tsx"
-Cohesion: 0.15
-Nodes (11): ChatMessage, fallback, greeting, LinkAction, Prompt, questions, topics, GtagCommand (+3 more)
+Cohesion: 0.13
+Nodes (16): GrowthAuditForm(), ChatMessage, ChatWidget(), onSubmit(), send(), fallback, greeting, LinkAction (+8 more)
 
 ### Community 41 - "import-demo-site.py"
 Cohesion: 0.15
@@ -300,8 +298,8 @@ Cohesion: 0.33
 Nodes (7): facing(), Globe(), readColours(), cityCoords, LatLng, PUNE, cobe
 
 ### Community 44 - "buildMetadata"
-Cohesion: 0.16
-Nodes (8): generateMetadata(), dynamicParams, generateMetadata(), CUSTOM_PAGES, generateMetadata(), generateMetadata(), puneAreaBySlug, buildMetadata()
+Cohesion: 0.13
+Nodes (12): generateMetadata(), generateMetadata(), CUSTOM_PAGES, generateMetadata(), generateMetadata(), generateMetadata(), isTodo(), livePreview (+4 more)
 
 ### Community 45 - "Overnight redesign plan (started 2026-09-24)"
 Cohesion: 0.25
@@ -320,44 +318,44 @@ Cohesion: 0.07
 Nodes (26): automotive, branding-design, Buyer questions by topic (as searched), content-marketing, conversion-rate-optimisation, ecommerce-d2c, education, email-marketing-automation (+18 more)
 
 ### Community 49 - "sitemap.ts"
-Cohesion: 0.14
-Nodes (11): Entry, industrySlugs, legalSlugs, locationSlugs, reviewClientSlugs, caseStudies, caseStudyIndustries, caseStudyList (+3 more)
+Cohesion: 0.15
+Nodes (10): Entry, legalSlugs, locationSlugs, serviceSlugs, caseStudies, caseStudyIndustries, caseStudyList, caseStudySlugs (+2 more)
 
-### Community 50 - "work/[slug]/page.tsx"
-Cohesion: 0.21
-Nodes (9): isTodo(), livePreview, Page(), clientLogos, clientStats, NOTE: the old WordPress /testimonials/ page still carries the theme's demo, testimonials, Testimonial (+1 more)
+### Community 50 - "review-stats.ts"
+Cohesion: 0.17
+Nodes (18): POST(), runtime, local, recentTexts(), rememberText(), Counts, FILE, FileData (+10 more)
 
 ### Community 52 - "ai.ts"
-Cohesion: 0.26
-Nodes (14): runtime, AiQuotaError, AiRateLimitError, AiRefusalError, aiStructured(), aiText(), AiTurn, anthropic() (+6 more)
+Cohesion: 0.28
+Nodes (13): runtime, AiQuotaError, AiRateLimitError, AiRefusalError, aiStructured(), aiText(), anthropic(), anthropicCall() (+5 more)
 
-### Community 53 - "lucide-react"
-Cohesion: 0.19
-Nodes (12): answer, drivers, faqs, metadata, ShareRow(), ScopeBuilder(), ScopeOption, BlogPostPage() (+4 more)
+### Community 53 - "blog-post-page.tsx"
+Cohesion: 0.36
+Nodes (6): ReadingProgress(), ShareRow(), BlogPostPage(), headingId(), renderInlineLinks(), articleSchema()
 
 ### Community 55 - "review-generator.tsx"
 Cohesion: 0.11
-Nodes (15): CarChoice, carLabel(), CarPicker(), ReviewGenerator(), generate(), Status, clamp(), GestureState (+7 more)
+Nodes (17): CarChoice, carLabel(), CarPicker(), copyNow(), ReviewGenerator(), copyReview(), generate(), Status (+9 more)
 
 ### Community 56 - "chat-knowledge.ts"
-Cohesion: 0.18
-Nodes (13): GET(), line(), revalidate, industryList, locationList, serviceList, serviceSlugs, servicesOverview (+5 more)
+Cohesion: 0.16
+Nodes (15): GET(), line(), revalidate, industriesOverview, industryList, industrySlugs, locationList, serviceList (+7 more)
 
-### Community 57 - "hasAdminAccess"
-Cohesion: 0.18
-Nodes (11): dynamic, GET(), maxDuration, runtime, POST(), dynamic, metadata, Page() (+3 more)
+### Community 57 - "structured-data.ts"
+Cohesion: 0.20
+Nodes (7): businessAddress, businessGeo, businessPhone, JsonLdValue, openingHoursSchema, serviceLocalities, softwareAppSchema()
 
 ### Community 58 - "Google review replies and the review report"
 Cohesion: 0.29
 Nodes (6): Google review replies and the review report, Repeat protection (drafts and replies), Rules the replies follow (lib/review-reply.ts), Setup, once, Signing in, What runs
 
-### Community 59 - "tools/page.tsx"
-Cohesion: 0.21
-Nodes (8): metadata, CtaBand(), LinkCardGrid(), CtaLink, PageHero(), Breadcrumb(), Crumb, toolsOverview
+### Community 59 - "lucide-react"
+Cohesion: 0.22
+Nodes (6): CtaBand(), CtaLink, ReplyHelper(), Breadcrumb(), Crumb, lucide-react
 
 ### Community 60 - "content-types.ts"
-Cohesion: 0.18
-Nodes (9): Outcome, Step, Steps(), BlogSection, BlogSeoImage, CaseStudy, CaseStudyResult, OverviewCard (+1 more)
+Cohesion: 0.12
+Nodes (15): TODO: photo still to come - shown as an initials card until then., TODO: photo not found on the live site under the expected filename - send it…, TODO: photo still to come - shown as an initials card until then., teamBySlug, toolList, tools, toolSlugs, BlogSection (+7 more)
 
 ### Community 61 - "marketixstudio.com DNS records"
 Cohesion: 0.50
@@ -367,13 +365,13 @@ Nodes (3): If the zone has to be recreated at MilesWeb, marketixstudio.com DNS r
 Cohesion: 0.23
 Nodes (11): ClientLogoLoop(), Logo, ANIMATION_CONFIG, cx(), LogoItem, LogoLoop, LogoLoopProps, toCssLength() (+3 more)
 
-### Community 63 - "trackLead"
-Cohesion: 0.32
-Nodes (7): ContactForm(), isPhone(), GrowthAuditForm(), ChatWidget(), onSubmit(), send(), trackLead()
+### Community 63 - "tools/page.tsx"
+Cohesion: 0.33
+Nodes (5): metadata, LinkCardGrid(), PageHero(), toolsOverview, OverviewCard
 
-### Community 64 - "team/page.tsx"
-Cohesion: 0.12
-Nodes (18): chromaItems, initials(), initialsImage(), metadata, Page(), shades, ChromaGrid(), ChromaGridProps (+10 more)
+### Community 64 - "about/page.tsx"
+Cohesion: 0.11
+Nodes (25): answer, faqs, metadata, values, Page(), revalidate, checks, faqs (+17 more)
 
 ### Community 65 - "devDependencies"
 Cohesion: 0.25
@@ -388,8 +386,8 @@ Cohesion: 0.25
 Nodes (6): ref_node_crypto, ref_node_fs, ref_node_readline, email, kept, salt
 
 ### Community 68 - "react"
-Cohesion: 0.12
-Nodes (10): ReadingProgress(), RevealRoot(), ExplorerItem, IndustryExplorer(), FILL_PATHS, LoaderPhase, LogoTraceLoaderProps, Magnet() (+2 more)
+Cohesion: 0.14
+Nodes (9): RevealRoot(), ExplorerItem, IndustryExplorer(), FILL_PATHS, LoaderPhase, LogoTraceLoaderProps, Magnet(), MagnetProps (+1 more)
 
 ### Community 69 - "scripts"
 Cohesion: 0.29
@@ -399,9 +397,9 @@ Nodes (7): scripts, build, dev, lint, preview, report-login, start
 Cohesion: 0.18
 Nodes (10): LOGO, LOGO_LIGHT, Wordmark(), aboutLinks, aboutMatch, industriesNav, PanelId, plainLinks (+2 more)
 
-### Community 71 - "search-journey.tsx"
-Cohesion: 0.33
-Nodes (5): loops, queries, SearchJourney(), Stage, stages
+### Community 71 - "framer-motion"
+Cohesion: 0.20
+Nodes (8): Funnel(), Step, loops, queries, SearchJourney(), Stage, stages, framer-motion
 
 ### Community 72 - "demand-map.tsx"
 Cohesion: 0.25
@@ -415,9 +413,9 @@ Nodes (7): EASE, fmt(), HoursOverlap(), MarketBoard(), overlap(), Span, wrap()
 Cohesion: 0.38
 Nodes (5): IndustryPath(), Path, paths, PathExplorer(), PathStep
 
-### Community 75 - "industries.ts"
+### Community 75 - "ChromaGrid.tsx"
 Cohesion: 0.33
-Nodes (3): industries, industriesOverview, IndustryContent
+Nodes (5): ChromaGrid(), ChromaGridProps, ChromaItem, SetterFn, gsap
 
 ### Community 77 - "seo-sync.mjs"
 Cohesion: 0.24
@@ -435,33 +433,29 @@ Nodes (8): APIs and accounts, Blog page, categories and daily-post automation (p
 Cohesion: 0.40
 Nodes (5): FinderCard, GoalId, goals, ServiceFinder(), slugOf()
 
-### Community 81 - "tools.ts"
-Cohesion: 0.33
-Nodes (5): toolList, tools, toolSlugs, OverviewContent, ToolContent
-
 ### Community 82 - "buy-button.tsx"
 Cohesion: 0.40
 Nodes (3): BuyButton(), Props, Window
 
 ## Knowledge Gaps
 - **438 isolated node(s):** `npx`, `metadata`, `answer`, `values`, `faqs` (+433 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 542 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 541 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `app/not-found.tsx`, `admin-auth.ts`, `graph`, `locations.ts`, `package.json`, `review-report.ts`, `tools/[slug]/page.tsx`, `emails.ts`, `location-detail.tsx`, `(site)/page.tsx`, `services/page.tsx`, `structured-data.ts`, `reveal.tsx`, `legal-page.tsx`, `locations/page.tsx`, `blog-index-page.tsx`, `footer.tsx`, `chat-widget.tsx`, `buildMetadata`, `sitemap.ts`, `work/[slug]/page.tsx`, `lucide-react`, `review-generator.tsx`, `hasAdminAccess`, `tools/page.tsx`, `content-types.ts`, `LogoLoop.tsx`, `team/page.tsx`, `react`, `nav.tsx`, `search-journey.tsx`, `demand-map.tsx`, `market-visuals.tsx`, `industries.ts`, `electric-monogram.tsx`, `service-finder.tsx`, `buy-button.tsx`?**
-  _High betweenness centrality (0.226) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `app/not-found.tsx`, `admin-auth.ts`, `graph`, `locations.ts`, `review-autoreply.ts`, `package.json`, `review-report.ts`, `tools/[slug]/page.tsx`, `emails.ts`, `google-ads-ppc/page.tsx`, `(site)/page.tsx`, `location-detail.tsx`, `primitives.tsx`, `legal-page.tsx`, `pune-areas.ts`, `blog-index-page.tsx`, `footer.tsx`, `chat-widget.tsx`, `buildMetadata`, `sitemap.ts`, `blog-post-page.tsx`, `review-generator.tsx`, `lucide-react`, `content-types.ts`, `LogoLoop.tsx`, `tools/page.tsx`, `about/page.tsx`, `react`, `nav.tsx`, `framer-motion`, `demand-map.tsx`, `market-visuals.tsx`, `electric-monogram.tsx`, `service-finder.tsx`, `buy-button.tsx`?**
+  _High betweenness centrality (0.236) - this node is a cross-community bridge._
 - **Why does `Multi-tenant review tool /r/[client]` connect `README.md` to `review-autoreply.ts`, `Macrostructure family`, `PROJECT_CONTEXT.md`?**
-  _High betweenness centrality (0.120) - this node is a cross-community bridge._
-- **Why does `lucide-react` connect `lucide-react` to `app/not-found.tsx`, `admin-auth.ts`, `graph`, `locations.ts`, `package.json`, `review-report.ts`, `accent-switcher.tsx`, `tools/[slug]/page.tsx`, `growth-audit-form.tsx`, `location-detail.tsx`, `products-catalog.ts`, `(site)/page.tsx`, `services/page.tsx`, `structured-data.ts`, `reveal.tsx`, `locations/page.tsx`, `blog-index-page.tsx`, `footer.tsx`, `chat-widget.tsx`, `work/[slug]/page.tsx`, `review-generator.tsx`, `chat-knowledge.ts`, `hasAdminAccess`, `tools/page.tsx`, `content-types.ts`, `react`, `nav.tsx`, `search-journey.tsx`, `demand-map.tsx`, `industry-path.tsx`, `industries.ts`, `electric-monogram.tsx`, `service-finder.tsx`, `tools.ts`, `buy-button.tsx`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `lucide-react` to `app/not-found.tsx`, `admin-auth.ts`, `graph`, `locations.ts`, `package.json`, `review-report.ts`, `accent-switcher.tsx`, `tools/[slug]/page.tsx`, `growth-audit-form.tsx`, `google-ads-ppc/page.tsx`, `products-catalog.ts`, `(site)/page.tsx`, `location-detail.tsx`, `primitives.tsx`, `reveal.tsx`, `blog-index-page.tsx`, `footer.tsx`, `chat-widget.tsx`, `buildMetadata`, `blog-post-page.tsx`, `review-generator.tsx`, `chat-knowledge.ts`, `content-types.ts`, `tools/page.tsx`, `about/page.tsx`, `react`, `nav.tsx`, `framer-motion`, `demand-map.tsx`, `industry-path.tsx`, `electric-monogram.tsx`, `service-finder.tsx`, `buy-button.tsx`?**
+  _High betweenness centrality (0.095) - this node is a cross-community bridge._
 - **What connects `npx`, `metadata`, `answer` to the rest of the system?**
   _438 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ElectricLogo.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09359605911330049 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08669354838709678 - nodes in this community are weakly interconnected._
 - **Should `draft-post.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.0677361853832442 - nodes in this community are weakly interconnected._
-- **Should `components.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+- **Should `review-autoreply.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.11336032388663968 - nodes in this community are weakly interconnected._

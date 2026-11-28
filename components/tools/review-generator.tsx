@@ -80,14 +80,22 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
     }
   }
 
-  async function copyReview() {
-    try {
-      await navigator.clipboard.writeText(review);
+  /**
+   * Copies synchronously first, inside the tap itself: "Post on Google" opens a new tab in the
+   * same tap, and once that tab takes focus the async Clipboard API is refused. In-app browsers
+   * (WhatsApp, Instagram, Google Lens) often lack the Clipboard API altogether. The async API
+   * stays as the backup for browsers where the old command is gone.
+   */
+  function copyReview() {
+    const done = () => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setError("Couldn't copy automatically. Please select the text and copy it.");
-    }
+      setError("");
+      setTimeout(() => setCopied(false), 2500);
+    };
+    if (copyNow(review)) return done();
+    navigator.clipboard?.writeText(review).then(done, () =>
+      setError("Couldn't copy automatically. Press and hold the review, then Select all and Copy."),
+    );
   }
 
   const utm = `utm_source=review-page&utm_medium=referral&utm_campaign=${config.slug}`;
@@ -468,4 +476,26 @@ function GoogleG() {
       <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
     </svg>
   );
+}
+
+/** Copy with a hidden textarea and execCommand: synchronous, so it works within a tap that also opens a tab. */
+function copyNow(text: string) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  // Off-screen but selectable; 16px stops iOS from zooming in.
+  ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0;font-size:16px";
+  document.body.appendChild(ta);
+  const active = document.activeElement as HTMLElement | null;
+  ta.select();
+  ta.setSelectionRange(0, text.length); // iOS ignores select() alone
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  active?.focus?.({ preventScroll: true });
+  return ok;
 }
