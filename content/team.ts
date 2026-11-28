@@ -60,7 +60,7 @@ export const team: TeamMember[] = [
     slug: "prakash-sharma",
     name: "Prakash Sharma",
     role: "Digital Marketing Head",
-    // TODO: photo still to come - shown as an initials card until then.
+    image: "/team/prakash-sharma.jpg",
     bio: "Heads digital marketing across client accounts, from planning paid ads and social to checking that each campaign brings in enquiries.",
     linkedin: "https://www.linkedin.com/in/prakash-sharma-9621a2229/",
     expertise: ["Digital marketing strategy", "Paid ads", "Social media"],
@@ -69,7 +69,7 @@ export const team: TeamMember[] = [
     slug: "darshan-duddu-jain",
     name: "Darshan Duddu Jain",
     role: "Head of Influencer Marketing",
-    // TODO: photo still to come - shown as an initials card until then.
+    image: "/team/darshan-duddu-jain.jpg",
     bio: "Heads influencer marketing: finding creators who suit a brand, briefing them and checking that each collaboration supports the campaign it belongs to.",
     linkedin: "https://www.linkedin.com/in/darshan-duddu-jain/",
     expertise: ["Influencer marketing", "Creator partnerships", "Campaigns"],
@@ -78,7 +78,7 @@ export const team: TeamMember[] = [
     slug: "pranav-nair",
     name: "Pranav Nair",
     role: "SEO Specialist",
-    // TODO: photo still to come - shown as an initials card until then.
+    image: "/team/pranav-nair.jpg",
     bio: "Handles SEO across client accounts: on-page fixes, content and the local search work that gets businesses found on Google and Google Maps.",
     linkedin: "https://www.linkedin.com/in/pranav-nair-8709992a2/",
     expertise: ["SEO", "Local SEO", "Content"],
