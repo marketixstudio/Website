@@ -44,6 +44,8 @@ class OpenAiError extends Error {
  * on every call. Per server instance; resets on cold start, which is fine.
  */
 let openaiPausedUntil = 0;
+/** A hung call must fail fast enough to fall back and still answer inside the route's limit. */
+const AI_TIMEOUT_MS = 20_000;
 const PAUSE_QUOTA_MS = 10 * 60_000;
 const PAUSE_OTHER_MS = 30_000;
 
@@ -51,7 +53,9 @@ function canFallBack(error: unknown) {
   if (!process.env.ANTHROPIC_API_KEY) return false;
   if (error instanceof AiQuotaError) return true;
   if (error instanceof AiRateLimitError) return true;
-  return error instanceof OpenAiError && (error.status === 0 || error.status >= 500);
+  // Any HTTP error, not only outages: a revoked key, a retired model or a bad parameter
+  // (401/403/404/400) would otherwise fail every request until someone notices.
+  return error instanceof OpenAiError;
 }
 
 /** Run `primary` on OpenAI; on a covered failure, log it loudly and run `fallback` on Anthropic. */
@@ -166,7 +170,8 @@ export async function aiStructured<T>({
 }
 
 let anthropicClient: Anthropic | undefined;
-const anthropic = () => (anthropicClient ??= new Anthropic());
+// Short timeout, one retry: a review draft is waiting on this, not a batch job.
+const anthropic = () => (anthropicClient ??= new Anthropic({ timeout: AI_TIMEOUT_MS, maxRetries: 1 }));
 
 /** Maps the SDK's typed errors onto the site's own, so routes answer 429 the same for both providers. */
 async function anthropicCall<T>(call: () => Promise<T>): Promise<T> {
@@ -185,6 +190,7 @@ async function openai(body: Record<string, unknown>, model = OPENAI_MODEL) {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify(openaiBody(body, model)),
+      signal: AbortSignal.timeout(AI_TIMEOUT_MS),
     });
   } catch (error) {
     throw new OpenAiError(0, `OpenAI unreachable: ${error instanceof Error ? error.message : String(error)}`);

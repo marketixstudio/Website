@@ -49,6 +49,7 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
       return;
     }
 
+    if (status === "loading") return;
     setStatus("loading");
     setError("");
 
@@ -57,17 +58,24 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ client: config.slug, rating, service, feedback, highlights: picked, details, carMake: car.make, car: car.model }),
+        // A bit longer than the server's own limit, so a slow draft still lands.
+        signal: AbortSignal.timeout(65_000),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again.");
+      // A platform error page (timeout, crash) is HTML, not JSON: read it safely.
+      const data = (await res.json().catch(() => ({}))) as { review?: string; error?: string };
+      if (!res.ok || !data.review) {
+        setError(
+          data.error ||
+            (res.status === 504 || res.status === 502 ? "That took too long. Please tap again." : "Something went wrong. Please try again."),
+        );
         setStatus("error");
         return;
       }
       setReview(data.review);
       setStatus("ready");
-    } catch {
-      setError("Network error. Please check your connection and try again.");
+    } catch (e) {
+      const timedOut = e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError");
+      setError(timedOut ? "That took too long. Please tap again." : "Couldn't reach us. Check your internet and tap again.");
       setStatus("error");
     }
   }
@@ -270,7 +278,7 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
               </p>
             </div>
 
-            {error && (
+            {error && !review && (
               <p role="alert" className="mt-4 text-sm font-medium text-red-600">
                 {error}
               </p>
@@ -302,7 +310,7 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
           </div>
         </div>
 
-        {status === "ready" && review && (
+        {review && (
           <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
               Your review
@@ -378,13 +386,23 @@ export function ReviewGenerator({ config }: { config: ReviewClient }) {
               )}
             </button>
 
+            {error && (
+              <p role="alert" className="mt-4 text-center text-sm font-medium text-red-600">
+                {error}
+              </p>
+            )}
             <button
               type="button"
               onClick={generate}
-              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-800"
+              disabled={status === "loading"}
+              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-800 disabled:opacity-60"
             >
-              <RefreshCw className="h-3.5 w-3.5" strokeWidth={2} />
-              Try a different wording
+              {status === "loading" ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />
+              ) : (
+                <RefreshCw className="h-3.5 w-3.5" strokeWidth={2} />
+              )}
+              {status === "loading" ? "Writing a new version..." : "Try a different wording"}
             </button>
           </div>
         )}
