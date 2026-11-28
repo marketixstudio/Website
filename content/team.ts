@@ -35,7 +35,7 @@ export const team: TeamMember[] = [
     slug: "aditya-deshmukh",
     name: "Aditya Deshmukh",
     role: "Finance Executive",
-    // TODO: photo still to come - shown as an initials card until then.
+    image: "/team/aditya-deshmukh.jpg",
     bio: "Works with the Finance Manager on invoicing, payments and keeping client accounts and budgets up to date.",
     linkedin: "https://www.linkedin.com/in/aditya1563/",
     expertise: ["Invoicing", "Payments", "Accounts"],
