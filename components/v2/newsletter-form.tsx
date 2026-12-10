@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "@/components/forms/turnstile";
 import { ArrowRight, Loader2 } from "lucide-react";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -8,10 +9,17 @@ type Status = "idle" | "sending" | "done" | "error";
 export function NewsletterForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [botToken, setBotToken] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      setStatus("error");
+      setMessage("Just a second, checking you're not a bot. Please try again in a moment.");
+      return;
+    }
     setStatus("sending");
     setMessage("");
     try {
@@ -22,6 +30,7 @@ export function NewsletterForm() {
           type: "newsletter",
           email: data.get("email"),
           _gotcha: data.get("company_site"),
+          turnstileToken: botToken,
         }),
       });
       const body = await res.json().catch(() => ({}));
@@ -34,6 +43,8 @@ export function NewsletterForm() {
     } catch {
       setStatus("error");
       setMessage("Network error. Please try again.");
+    } finally {
+      turnstile.current?.reset();
     }
   }
 
@@ -72,6 +83,7 @@ export function NewsletterForm() {
           )}
         </button>
       </div>
+      <Turnstile ref={turnstile} onToken={setBotToken} className="mt-2" />
       <p id="newsletter-help" className="mt-2 min-h-[1.5em] text-sm text-muted" role={status === "error" ? "alert" : undefined}>
         {status === "error" ? message : "Ads, SEO and Google Maps tactics. Unsubscribe any time."}
       </p>

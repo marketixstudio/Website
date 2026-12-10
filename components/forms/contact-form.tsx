@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { AlertCircle, Loader2, Search, MessageCircle, Compass, Send } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Field, Input, Select, Textarea } from "@/components/forms/fields";
 import { trackLead } from "@/lib/analytics";
 import { SuccessCelebration } from "@/components/forms/success-celebration";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "@/components/forms/turnstile";
 
 type Errors = Partial<Record<"name" | "email" | "phone" | "message" | "consent", string>>;
 type Status = "idle" | "submitting" | "success" | "error";
@@ -31,6 +32,8 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
+  const [botToken, setBotToken] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -54,6 +57,11 @@ export function ContactForm() {
     setErrors(next);
     setServerError("");
     if (Object.keys(next).length > 0) return;
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      setServerError("Just a second, we're checking you're not a bot. Please press send again in a moment.");
+      setStatus("error");
+      return;
+    }
 
     setStatus("submitting");
     try {
@@ -72,6 +80,7 @@ export function ContactForm() {
           preferredContact: String(data.get("preferredContact") || ""),
           consent,
           _gotcha: String(data.get("_gotcha") || ""),
+          turnstileToken: botToken,
         }),
       });
       const result = (await response.json()) as { ok?: boolean; error?: string };
@@ -86,6 +95,8 @@ export function ContactForm() {
           : "We couldn't send your message. Please email contact@marketixstudio.com.",
       );
       setStatus("error");
+    } finally {
+      turnstile.current?.reset();
     }
   };
 
@@ -167,6 +178,8 @@ export function ContactForm() {
           {errors.consent && <p className="mt-1.5 font-sans text-[13px] text-error" role="alert">{errors.consent}</p>}
         </div>
       </div>
+
+      <Turnstile ref={turnstile} onToken={setBotToken} className="mt-5" />
 
       {status === "error" && (
         <div className="mt-5 flex items-start gap-3 rounded-lg border border-error/30 bg-error/5 p-4" role="alert">

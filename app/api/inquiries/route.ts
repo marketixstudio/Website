@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { confirmationEmail, emailAttachments, leadEmail, leadRecipients, newsletterSignupEmail } from "@/lib/emails";
 import { business } from "@/lib/site-config";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 
@@ -25,6 +26,7 @@ type Inquiry = {
   preferredContact?: string;
   consent?: boolean;
   _gotcha?: string;
+  turnstileToken?: string;
 };
 
 export async function POST(request: Request) {
@@ -44,6 +46,14 @@ export async function POST(request: Request) {
   }
 
   if (data._gotcha) return NextResponse.json({ ok: true });
+
+  // Bot check before anything is emailed (each spam lead used to cost two Resend sends).
+  if (!(await verifyTurnstile(data.turnstileToken, ip))) {
+    return NextResponse.json(
+      { error: "We couldn't confirm you're not a bot. Please refresh the page and try again." },
+      { status: 403 },
+    );
+  }
 
   if (data.type === "newsletter") return subscribeNewsletter(clean(data.email, 160).toLowerCase());
 

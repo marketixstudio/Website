@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, ArrowLeft, Loader2, Search, Link2, ListChecks } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Field, Input, Select, Textarea } from "@/components/forms/fields";
 import { trackLead } from "@/lib/analytics";
 import { SuccessCelebration } from "@/components/forms/success-celebration";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "@/components/forms/turnstile";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,6 +25,8 @@ export function GrowthAuditForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
+  const [botToken, setBotToken] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
 
   const set = (k: string, v: string) => setValues((p) => ({ ...p, [k]: v }));
 
@@ -47,6 +50,10 @@ export function GrowthAuditForm() {
     if (!consent) err.consent = "Please agree to be contacted.";
     setErrors(err);
     if (Object.keys(err).length > 0) return;
+    if (TURNSTILE_SITE_KEY && !botToken) {
+      setServerError("Just a second, we're checking you're not a bot. Please press send again in a moment.");
+      return;
+    }
 
     setSubmitting(true);
     setServerError("");
@@ -62,6 +69,8 @@ export function GrowthAuditForm() {
           services,
           preferredContact: values.contact,
           consent,
+          _gotcha: String(new FormData(e.currentTarget).get("_gotcha") || ""),
+          turnstileToken: botToken,
         }),
       });
       const result = (await response.json()) as { ok?: boolean; error?: string };
@@ -76,6 +85,7 @@ export function GrowthAuditForm() {
       );
     } finally {
       setSubmitting(false);
+      turnstile.current?.reset();
     }
   };
 
@@ -88,6 +98,8 @@ export function GrowthAuditForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Growth audit request">
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {/* progress */}
       <div className="mb-6 flex items-center gap-3">
         {[0, 1].map((s) => (
@@ -205,6 +217,8 @@ export function GrowthAuditForm() {
               <p className="mt-1.5 font-sans text-[13px] text-error" role="alert">{errors.consent}</p>
             )}
           </div>
+
+          <Turnstile ref={turnstile} onToken={setBotToken} className="sm:col-span-2" />
 
           <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
             <button
