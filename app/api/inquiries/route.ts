@@ -6,6 +6,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 export const runtime = "nodejs";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const linkRe = /https?:|:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|io|ru|xyz|top|link|google|ly|me|co|in|info|biz|app|site|online|click)\b\/?/i;
 const requestLog = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
@@ -68,6 +69,11 @@ export async function POST(request: Request) {
       { error: "Please provide your name and a valid work email." },
       { status: 400 },
     );
+  }
+  // Spam bots put a scam link in the name so our confirmation email delivers it to a
+  // stranger's inbox. A real name never contains a link.
+  if (linkRe.test(name) || linkRe.test(company)) {
+    return NextResponse.json({ error: "Please enter your name without links." }, { status: 400 });
   }
   const phone = clean(data.phone, 60);
   if (type === "contact" && !/^\d{8,15}$/.test(phone.replace(/[\s()+.-]/g, ""))) {
