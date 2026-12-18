@@ -76,6 +76,14 @@ export default async function Page({ searchParams }: { searchParams: { key?: str
           <StarBars title="Stars chosen on the review page" counts={report.page.byStars} />
         </Section>
 
+        {client.mapsUrl && (
+          <Section title="Google Maps QR" note={`Scans of the printed "find us" QR (/r/${client.slug}/map).`}>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Stat label="QR scans" value={report.page.mapsScans} />
+            </div>
+          </Section>
+        )}
+
         <Section title="On Google" note={g.connected ? `${g.total} reviews in total, ${g.average.toFixed(1)} average overall.` : undefined}>
           {g.connected ? (
             <>

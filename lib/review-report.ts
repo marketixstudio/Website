@@ -14,7 +14,7 @@ export type Report = {
   period: Period;
   periodLabel: string;
   storage: ReturnType<typeof statsStorage>;
-  page: { generated: number; googleClicks: number; byStars: number[] };
+  page: { generated: number; googleClicks: number; mapsScans: number; byStars: number[] };
   replies: { auto: number; manual: number; log: ReplyLog[] };
   google:
     | { connected: false; reason: string }
@@ -76,7 +76,7 @@ export async function buildReport(client: ReviewClient, period: Period): Promise
     period,
     periodLabel: period === "7d" ? "Last 7 days" : period === "30d" ? "Last 30 days" : period === "all" ? "All time" : monthName(period),
     storage: statsStorage(),
-    page: { generated: counts.generated ?? 0, googleClicks: counts.google_click ?? 0, byStars: stars(counts, "generated") },
+    page: { generated: counts.generated ?? 0, googleClicks: counts.google_click ?? 0, mapsScans: counts.maps_scan ?? 0, byStars: stars(counts, "generated") },
     replies: { auto: counts.auto_reply ?? 0, manual: counts.manual_reply ?? 0, log: raw.log.filter((l) => inPeriod(l.at)) },
     google: { connected: false, reason: "Google is not connected yet. Once it is, reviews received, ratings and replies from Google show here." },
     bars,

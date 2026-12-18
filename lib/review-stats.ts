@@ -11,7 +11,7 @@ import path from "node:path";
  * for good, for month-wise and all-time). Fields are event names plus "<event>_<stars>".
  */
 
-export type StatEvent = "generated" | "google_click" | "auto_reply" | "manual_reply";
+export type StatEvent = "generated" | "google_click" | "auto_reply" | "manual_reply" | "maps_scan";
 export type Counts = Record<string, number>;
 export type ReplyLog = { at: string; kind: "auto" | "manual"; rating: number; reviewer: string; reply: string };
 

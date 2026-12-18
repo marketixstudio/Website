@@ -10,6 +10,7 @@ export const reviewClients: Record<string, ReviewClient> = {
     businessName: "Jay Ganesh Car Accessories",
     logo: "/clients/jayganesh-logo.png",
     googleReviewUrl: "https://g.page/r/CWgw7ZdNJSlhEBM/review",
+    mapsUrl: "https://maps.app.goo.gl/J5LJefFwe1g3Z9RZ6",
     headline: "Tell Us About Your",
     highlight: "Car Experience",
     subheadline: "We'll help you write your review in seconds",
