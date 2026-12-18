@@ -10,7 +10,9 @@ export const reviewClients: Record<string, ReviewClient> = {
     businessName: "Jay Ganesh Car Accessories",
     logo: "/clients/jayganesh-logo.png",
     googleReviewUrl: "https://g.page/r/CWgw7ZdNJSlhEBM/review",
-    mapsUrl: "https://maps.app.goo.gl/J5LJefFwe1g3Z9RZ6",
+    // Full place URL, not the maps.app.goo.gl short link: that host hangs on some Indian
+    // mobile networks' DNS (seen on Jio), so the scan never reached Maps.
+    mapsUrl: "https://www.google.com/maps/place/Jay+Ganesh+Car+Accessories/data=!4m2!3m1!1s0x3bc2e828675ccdf3:0x6129254d97ed3068",
     headline: "Tell Us About Your",
     highlight: "Car Experience",
     subheadline: "We'll help you write your review in seconds",

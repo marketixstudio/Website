@@ -212,7 +212,10 @@ export type ReviewClient = {
   logo?: string;
   /** Google "write a review" deep link, e.g. https://g.page/r/XXXX/review */
   googleReviewUrl: string;
-  /** Google Maps link for the printed "find us" QR. /r/[slug]/map counts the scan, then redirects here. */
+  /**
+   * Google Maps link for the printed "find us" QR. /r/[slug]/map counts the scan, then redirects here.
+   * Use the full www.google.com/maps/place/... URL, never a maps.app.goo.gl short link (it hangs on some mobile networks).
+   */
   mapsUrl?: string;
   headline: string;
   highlight: string;
