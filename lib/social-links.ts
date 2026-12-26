@@ -14,9 +14,4 @@ export const socialProfiles = [
     label: "Follow Marketix Studio on Facebook",
     href: "https://www.facebook.com/profile.php?id=61574018932345",
   },
-  {
-    platform: "YouTube",
-    label: "Subscribe to Marketix Studio on YouTube",
-    href: "https://www.youtube.com/@marketix_studio",
-  },
 ] as const;

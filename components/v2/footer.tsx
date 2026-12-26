@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
+import { ArrowRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Wordmark } from "@/components/ui/wordmark";
 import { Cta } from "@/components/v2/primitives";
 import { NewsletterForm } from "@/components/v2/newsletter-form";
@@ -8,7 +8,7 @@ import { socialProfiles } from "@/lib/social-links";
 import { business } from "@/lib/site-config";
 import { ElectricMonogram } from "@/components/v2/electric-monogram";
 
-const icons = { Instagram, LinkedIn: Linkedin, Facebook, YouTube: Youtube } as const;
+const icons = { Instagram, LinkedIn: Linkedin, Facebook } as const;
 
 const group = (title: string) => footerNav.find((g) => g.title === title)?.items ?? [];
 
